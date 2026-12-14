@@ -1,7 +1,4 @@
 import me.modmuss50.mpp.ReleaseType
-import me.modmuss50.mpp.platforms.modrinth.ModrinthOptions
-import sun.java2d.StateTrackable
-import sun.tools.jar.resources.jar
 
 plugins {
 	alias(libs.plugins.loom)
@@ -84,7 +81,7 @@ publishMods {
 		accessToken = modrinthToken
 		environment = CLIENT_ONLY
 		projectId = "NxDKOEV1"
-		minecraftVersions.addAll("26.1", "26.1.1", "26.1.2")
+		minecraftVersions.addAll("26.2", "26.3", "26.4")
 		featured = true
 		requires("fabric-api")
 		requires("fabric-language-kotlin")

@@ -1,5 +1,8 @@
 # Changelog
 
+## v2.3.3
+Added 26.2..26.4 support.
+
 ## v2.3.2
 Added 26.1..26.1.2 support.
 

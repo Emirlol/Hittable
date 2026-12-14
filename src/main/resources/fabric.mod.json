@@ -21,7 +21,7 @@
 	"depends": {
 		"fabricloader": ">=${fabric_loader_version}",
 		"fabric-api": "*",
-		"minecraft": ">=26.1 <=26.1.2",
+		"minecraft": ">=26.2 <=26.4",
 		"fabric-language-kotlin": ">=${fabric_language_kotlin_version}",
 		"yet_another_config_lib_v3": ">=${yacl_version}"
 	},

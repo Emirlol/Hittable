@@ -1,8 +1,8 @@
 [versions]
 # Required stuff, https://fabricmc.net/develop/
-minecraft = "26.1"
+minecraft = "26.2"
 fabricLoader = "0.20.1"
-fabricApi = "0.145.1+26.1"
+fabricApi = "0.161.2+26.2"
 
 fabricLanguageKotlin = "1.14.4+kotlin.2.5.0" # https://github.com/FabricMC/fabric-language-kotlin/releases
 
@@ -12,8 +12,8 @@ loom = "1.19-SNAPSHOT" # https://github.com/FabricMC/fabric-loom/releases
 modPublish = "2.2.1" # https://github.com/modmuss50/mod-publish-plugin
 
 # Other dependencies
-modMenu = "18.1.0-beta.2" # https://github.com/TerraformersMC/ModMenu/releases
-yacl = "3.9.12+26.1-fabric" # https://modrinth.com/mod/yacl/versions
+modMenu = "20.0.5" # https://github.com/TerraformersMC/ModMenu/releases
+yacl = "3.9.12+26.2-fabric" # https://modrinth.com/mod/yacl/versions
 
 [libraries]
 minecraft = { module = "com.mojang:minecraft", version.ref = "minecraft" }

@@ -14,7 +14,7 @@ object Hittable {
 				literal(NAMESPACE).then(literal("config").executes { context ->
 					context.source.client.let {
 						it.execute {
-							it.setScreen(ConfigHandler.createGui(it.screen))
+							it.gui.setScreen(ConfigHandler.createGui(it.gui.screen()))
 						}
 					}
 					Command.SINGLE_SUCCESS
