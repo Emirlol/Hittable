@@ -40,9 +40,7 @@ object ConfigHandler {
 			val color by rootOptions.registering {
 				name(Component.literal("Color"))
 				binding(config::color, defaults.color)
-				// TODO: Change alpha back to false. Minecraft does not support alpha in outline colors,
-				//       and this is only set true due to a YACL issue that crashes the game upon opening the color picker
-				controller { ColorControllerBuilder.create(it).allowAlpha(true) }
+				controller { ColorControllerBuilder.create(it) }
 			}
 		}
 		save(::save)
