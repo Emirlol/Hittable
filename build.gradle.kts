@@ -1,4 +1,5 @@
 import me.modmuss50.mpp.ReleaseType
+import me.modmuss50.mpp.platforms.modrinth.ModrinthOptions
 import sun.java2d.StateTrackable
 import sun.tools.jar.resources.jar
 
@@ -54,6 +55,16 @@ tasks {
 	}
 }
 
+val modrinthToken = providers.environmentVariable("MODRINTH_TOKEN")
+	.orElse(
+		providers.exec {
+			commandLine(
+				"secret-tool", "lookup",
+				"service", "modrinth",
+			)
+		}.standardOutput.asText.map { it.trim() }
+	)
+
 publishMods {
 	file = tasks.jar.get().archiveFile
 	modLoaders.add("fabric")
@@ -70,13 +81,14 @@ publishMods {
 		}
 
 	modrinth {
-		accessToken = providers.environmentVariable("MODRINTH_TOKEN")
+		accessToken = modrinthToken
+		environment = CLIENT_ONLY
 		projectId = "NxDKOEV1"
 		minecraftVersions.addAll("26.1", "26.1.1", "26.1.2")
+		featured = true
 		requires("fabric-api")
 		requires("fabric-language-kotlin")
 		requires("yacl")
 		optional("modmenu")
-		featured = true
 	}
 }
