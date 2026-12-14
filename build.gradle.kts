@@ -1,3 +1,7 @@
+import me.modmuss50.mpp.ReleaseType
+import sun.java2d.StateTrackable
+import sun.tools.jar.resources.jar
+
 plugins {
 	alias(libs.plugins.loom)
 	alias(libs.plugins.kotlin)
@@ -53,7 +57,7 @@ tasks {
 publishMods {
 	file = tasks.jar.get().archiveFile
 	modLoaders.add("fabric")
-	type = STABLE
+	type = ReleaseType.STABLE
 	displayName = "Hittable $modVersion for Minecraft ${libs.versions.minecraft.get()}"
 	changelog = providers.fileContents(layout.projectDirectory.file("CHANGELOG.md")).asText
 		.map {
@@ -68,7 +72,7 @@ publishMods {
 	modrinth {
 		accessToken = providers.environmentVariable("MODRINTH_TOKEN")
 		projectId = "NxDKOEV1"
-		minecraftVersions.addAll("26.1")
+		minecraftVersions.addAll("26.1", "26.1.1", "26.1.2")
 		requires("fabric-api")
 		requires("fabric-language-kotlin")
 		requires("yacl")
