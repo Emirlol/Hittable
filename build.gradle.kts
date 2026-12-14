@@ -4,8 +4,8 @@ plugins {
 	alias(libs.plugins.modPublish)
 }
 
-group = "me.ancientri"
-val modVersion = properties["mod_version"] as String
+group = "org.rimeorreason"
+val modVersion = property("mod_version") as String
 version = "$modVersion+${libs.versions.minecraft.get()}"
 
 repositories {
@@ -17,13 +17,11 @@ repositories {
 
 dependencies {
 	minecraft(libs.minecraft)
-	mappings(variantOf(libs.yarn) { classifier("v2") })
-	modImplementation(libs.fabricLoader)
-
-	modImplementation(libs.fabricApi)
-	modImplementation(libs.fabricLanguageKotlin)
-	modImplementation(libs.yacl)
-	modCompileOnly(libs.modMenu)
+	implementation(libs.fabricLoader)
+	implementation(libs.fabricApi)
+	implementation(libs.fabricLanguageKotlin)
+	implementation(libs.yacl)
+	compileOnly(libs.modMenu)
 }
 
 tasks {
@@ -43,7 +41,7 @@ tasks {
 		}
 	}
 	kotlin {
-		jvmToolchain(21)
+		jvmToolchain(25)
 	}
 	jar {
 		from("LICENSE") {
@@ -53,7 +51,7 @@ tasks {
 }
 
 publishMods {
-	file = tasks.remapJar.get().archiveFile
+	file = tasks.jar.get().archiveFile
 	modLoaders.add("fabric")
 	type = STABLE
 	displayName = "Hittable $modVersion for Minecraft ${libs.versions.minecraft.get()}"
@@ -70,7 +68,7 @@ publishMods {
 	modrinth {
 		accessToken = providers.environmentVariable("MODRINTH_TOKEN")
 		projectId = "NxDKOEV1"
-		minecraftVersions.addAll("1.21.9", "1.21.10", "1.21.11")
+		minecraftVersions.addAll("26.1")
 		requires("fabric-api")
 		requires("fabric-language-kotlin")
 		requires("yacl")

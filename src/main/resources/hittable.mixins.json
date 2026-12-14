@@ -1,11 +1,11 @@
 {
 	"required": true,
 	"minVersion": "0.8",
-	"package": "me.ancientri.hittable.mixins",
-	"compatibilityLevel": "JAVA_21",
+	"package": "org.rimeorreason.hittable.mixins",
+	"compatibilityLevel": "JAVA_25",
 	"client": [
 		"EntityMixin",
-		"MinecraftClientMixin"
+		"MinecraftMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

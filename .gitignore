@@ -8,6 +8,7 @@
 !/gradle.properties
 !/gradlew
 !/gradlew.bat
+!/libs.versions.toml
 !/LICENSE
 !/README.md
 !/settings.gradle.kts
